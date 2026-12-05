@@ -1,0 +1,526 @@
+{
+  "note": "From-scratch (NumPy-only gradient descent) vs scikit-learn, on IDENTICAL splits/features/test sets.",
+  "random_state": 42,
+  "part_a_linear_regression": {
+    "model": "Linear Regression, full-batch gradient descent, NumPy only",
+    "features": [
+      "home_gf5",
+      "home_ga5",
+      "away_gf5",
+      "away_ga5",
+      "home_shots5",
+      "away_shots5",
+      "home_sot5",
+      "away_sot5",
+      "home_corners5",
+      "away_corners5",
+      "home_pts5",
+      "away_pts5"
+    ],
+    "n_features": 12,
+    "target": "total_goals",
+    "split": {
+      "train": 1294,
+      "validation": 278,
+      "test": 278,
+      "random_state": 42
+    },
+    "hyperparameters": {
+      "learning_rate": 0.1,
+      "epochs": 5000,
+      "loss": "Mean Squared Error",
+      "initial_weights": "zeros",
+      "standardisation": "train mean/std only"
+    },
+    "loss_history_first": 10.9645,
+    "loss_history_final": 2.605,
+    "loss_history_every_100_epochs": [
+      10.9645,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605,
+      2.605
+    ],
+    "coefficients": [
+      {
+        "feature": "home_gf5",
+        "sklearn": 0.053697,
+        "scratch": 0.053697,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "home_ga5",
+        "sklearn": -0.033896,
+        "scratch": -0.033896,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "away_gf5",
+        "sklearn": 0.024322,
+        "scratch": 0.024322,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "away_ga5",
+        "sklearn": -0.037985,
+        "scratch": -0.037985,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "home_shots5",
+        "sklearn": -0.092049,
+        "scratch": -0.092049,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "away_shots5",
+        "sklearn": 0.095956,
+        "scratch": 0.095956,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "home_sot5",
+        "sklearn": 0.134726,
+        "scratch": 0.134726,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "away_sot5",
+        "sklearn": 0.066047,
+        "scratch": 0.066047,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "home_corners5",
+        "sklearn": 0.137995,
+        "scratch": 0.137995,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "away_corners5",
+        "sklearn": -0.004818,
+        "scratch": -0.004818,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "home_pts5",
+        "sklearn": -0.037471,
+        "scratch": -0.037471,
+        "abs_diff": 0.0
+      },
+      {
+        "feature": "away_pts5",
+        "sklearn": -0.139217,
+        "scratch": -0.139217,
+        "abs_diff": 0.0
+      }
+    ],
+    "intercept": {
+      "sklearn": 2.880989,
+      "scratch": 2.880989
+    },
+    "max_abs_coef_diff": 5.273559366969494e-16,
+    "scratch_metrics": {
+      "train": {
+        "MAE": 1.2898,
+        "RMSE": 1.614,
+        "R2": 0.0223
+      },
+      "validation": {
+        "MAE": 1.3533,
+        "RMSE": 1.7112,
+        "R2": -0.0424
+      },
+      "test": {
+        "MAE": 1.4487,
+        "RMSE": 1.8025,
+        "R2": -0.0234
+      }
+    },
+    "sklearn_metrics_test": {
+      "MAE": 1.4487,
+      "RMSE": 1.8025,
+      "R2": -0.0234
+    },
+    "verdict": "Identical. Gradient descent converged to the same solution as sklearn's closed-form solver: test MAE/RMSE/R2 match to 4 decimal places and every coefficient matches to <1e-6. This is expected -- for Linear Regression the MSE loss has a single global minimum, so any optimiser that converges finds the same weights. The scratch model is therefore a faithful re-implementation, not a different model."
+  },
+  "part_b_logistic_regression": {
+    "model": "Softmax Logistic Regression, full-batch gradient descent, NumPy only (5 classes)",
+    "features": "HOG (1764) + RGB colour histogram (96) = 1860 -> StandardScaler + PCA -> 150 (scaler/PCA from the saved sklearn Pipeline, fitted on train only); PCA features then standardised (train mean/std) for gradient descent",
+    "feature_dim_after_pca": 150,
+    "classes": [
+      "Corner Kick",
+      "Free Kick",
+      "Penalty Kick",
+      "Red Card",
+      "Yellow Card"
+    ],
+    "split": {
+      "train": 2926,
+      "validation": 627,
+      "test": 627,
+      "random_state": 42,
+      "stratified": true
+    },
+    "hyperparameters": {
+      "learning_rate": 0.5,
+      "epochs": 800,
+      "l2_lambda": 0.01,
+      "loss": "cross-entropy + L2 on W",
+      "initial_weights": "N(0, 0.01), seed 42; biases zero"
+    },
+    "loss_history_first": 1.6163,
+    "loss_history_final": 1.0189,
+    "loss_history_every_100_epochs": [
+      1.6163,
+      1.0191,
+      1.0189,
+      1.0189,
+      1.0189,
+      1.0189,
+      1.0189,
+      1.0189
+    ],
+    "scratch_metrics": {
+      "train": {
+        "accuracy": 0.6388,
+        "per_class": {
+          "Corner Kick": {
+            "precision": 0.6742,
+            "recall": 0.6764,
+            "f1-score": 0.6753,
+            "support": 615
+          },
+          "Free Kick": {
+            "precision": 0.54,
+            "recall": 0.5286,
+            "f1-score": 0.5342,
+            "support": 524
+          },
+          "Penalty Kick": {
+            "precision": 0.6283,
+            "recall": 0.6651,
+            "f1-score": 0.6462,
+            "support": 648
+          },
+          "Red Card": {
+            "precision": 0.7018,
+            "recall": 0.6186,
+            "f1-score": 0.6576,
+            "support": 506
+          },
+          "Yellow Card": {
+            "precision": 0.6506,
+            "recall": 0.6825,
+            "f1-score": 0.6662,
+            "support": 633
+          }
+        },
+        "confusion_matrix": [
+          [
+            416,
+            59,
+            96,
+            13,
+            31
+          ],
+          [
+            71,
+            277,
+            119,
+            16,
+            41
+          ],
+          [
+            77,
+            102,
+            431,
+            5,
+            33
+          ],
+          [
+            20,
+            32,
+            14,
+            313,
+            127
+          ],
+          [
+            33,
+            43,
+            26,
+            99,
+            432
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.5423,
+        "per_class": {
+          "Corner Kick": {
+            "precision": 0.5603,
+            "recall": 0.5985,
+            "f1-score": 0.5788,
+            "support": 132
+          },
+          "Free Kick": {
+            "precision": 0.4915,
+            "recall": 0.5179,
+            "f1-score": 0.5043,
+            "support": 112
+          },
+          "Penalty Kick": {
+            "precision": 0.5775,
+            "recall": 0.5899,
+            "f1-score": 0.5836,
+            "support": 139
+          },
+          "Red Card": {
+            "precision": 0.561,
+            "recall": 0.422,
+            "f1-score": 0.4817,
+            "support": 109
+          },
+          "Yellow Card": {
+            "precision": 0.5208,
+            "recall": 0.5556,
+            "f1-score": 0.5376,
+            "support": 135
+          }
+        },
+        "confusion_matrix": [
+          [
+            79,
+            17,
+            22,
+            5,
+            9
+          ],
+          [
+            11,
+            58,
+            24,
+            7,
+            12
+          ],
+          [
+            31,
+            17,
+            82,
+            1,
+            8
+          ],
+          [
+            7,
+            10,
+            6,
+            46,
+            40
+          ],
+          [
+            13,
+            16,
+            8,
+            23,
+            75
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.5869,
+        "per_class": {
+          "Corner Kick": {
+            "precision": 0.625,
+            "recall": 0.6061,
+            "f1-score": 0.6154,
+            "support": 132
+          },
+          "Free Kick": {
+            "precision": 0.566,
+            "recall": 0.5357,
+            "f1-score": 0.5505,
+            "support": 112
+          },
+          "Penalty Kick": {
+            "precision": 0.6241,
+            "recall": 0.6331,
+            "f1-score": 0.6286,
+            "support": 139
+          },
+          "Red Card": {
+            "precision": 0.5487,
+            "recall": 0.5688,
+            "f1-score": 0.5586,
+            "support": 109
+          },
+          "Yellow Card": {
+            "precision": 0.5612,
+            "recall": 0.5778,
+            "f1-score": 0.5693,
+            "support": 135
+          }
+        },
+        "confusion_matrix": [
+          [
+            80,
+            13,
+            26,
+            3,
+            10
+          ],
+          [
+            13,
+            60,
+            21,
+            7,
+            11
+          ],
+          [
+            21,
+            18,
+            88,
+            6,
+            6
+          ],
+          [
+            4,
+            6,
+            3,
+            62,
+            34
+          ],
+          [
+            10,
+            9,
+            3,
+            35,
+            78
+          ]
+        ]
+      }
+    },
+    "sklearn_metrics": {
+      "test": {
+        "accuracy": 0.5821,
+        "per_class": {
+          "Corner Kick": {
+            "precision": 0.6107,
+            "recall": 0.6061,
+            "f1-score": 0.6084,
+            "support": 132
+          },
+          "Free Kick": {
+            "precision": 0.5524,
+            "recall": 0.5179,
+            "f1-score": 0.5346,
+            "support": 112
+          },
+          "Penalty Kick": {
+            "precision": 0.6493,
+            "recall": 0.6259,
+            "f1-score": 0.6374,
+            "support": 139
+          },
+          "Red Card": {
+            "precision": 0.5385,
+            "recall": 0.578,
+            "f1-score": 0.5575,
+            "support": 109
+          },
+          "Yellow Card": {
+            "precision": 0.55,
+            "recall": 0.5704,
+            "f1-score": 0.56,
+            "support": 135
+          }
+        },
+        "confusion_matrix": [
+          [
+            80,
+            14,
+            23,
+            3,
+            12
+          ],
+          [
+            15,
+            58,
+            18,
+            8,
+            13
+          ],
+          [
+            22,
+            19,
+            87,
+            6,
+            5
+          ],
+          [
+            4,
+            6,
+            3,
+            63,
+            33
+          ],
+          [
+            10,
+            8,
+            3,
+            37,
+            77
+          ]
+        ]
+      },
+      "best_C": 0.01,
+      "max_iter": 1000
+    },
+    "verdict": "Effectively identical, scratch marginally ahead (test accuracy 0.5869 vs sklearn 0.5821, i.e. +3 images out of 627). The small gap is not a better model -- it is optimiser/regularisation noise: sklearn uses L-BFGS with C=0.01 (very strong regularisation), the scratch model uses plain gradient descent with a small L2 lambda (0.01) and 800 steps. Both sit on the same plateau (~58-59%): the 150-dim HOG features are simply not linearly separable, so no linear classifier -- however it is optimised -- can do much better. Free Kick remains the weakest class for both (confused with Corner/Penalty)."
+  },
+  "runtime_seconds": 8.3
+}

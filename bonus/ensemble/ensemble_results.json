@@ -1,0 +1,689 @@
+{
+  "note": "Voting ensembles vs base models, same data, same splits (random_state=42), same preprocessing, test evaluated once. Weights chosen on validation only.",
+  "random_state": 42,
+  "part_a": {
+    "method": "VotingRegressor(Linear Regression, KNN Regressor)",
+    "weights_tried": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "targets": {
+      "total_goals": {
+        "best_k": 21,
+        "weights_validation_rmse": {
+          "(1, 1)": 1.7053,
+          "(2, 1)": 1.7052,
+          "(1, 2)": 1.7074,
+          "(3, 1)": 1.7059,
+          "(1, 3)": 1.7093
+        },
+        "best_weights": [
+          2,
+          1
+        ],
+        "base_test": {
+          "linear_regression": {
+            "MAE": 1.4487,
+            "RMSE": 1.8025,
+            "R2": -0.0234
+          },
+          "knn_regressor": {
+            "MAE": 1.4723,
+            "RMSE": 1.8176,
+            "R2": -0.0406
+          }
+        },
+        "original_test": {
+          "linear_regression": {
+            "MAE": 1.4487,
+            "RMSE": 1.8025,
+            "R2": -0.0234
+          },
+          "knn_regressor": {
+            "MAE": 1.4723,
+            "RMSE": 1.8176,
+            "R2": -0.0406
+          }
+        },
+        "ensemble_test": {
+          "MAE": 1.4501,
+          "RMSE": 1.7999,
+          "R2": -0.0204
+        }
+      },
+      "FTHG": {
+        "best_k": 21,
+        "weights_validation_rmse": {
+          "(1, 1)": 1.297,
+          "(2, 1)": 1.2942,
+          "(1, 2)": 1.3015,
+          "(3, 1)": 1.2934,
+          "(1, 3)": 1.3045
+        },
+        "best_weights": [
+          3,
+          1
+        ],
+        "base_test": {
+          "linear_regression": {
+            "MAE": 1.0174,
+            "RMSE": 1.2958,
+            "R2": 0.0416
+          },
+          "knn_regressor": {
+            "MAE": 1.0379,
+            "RMSE": 1.3316,
+            "R2": -0.012
+          }
+        },
+        "original_test": {
+          "linear_regression": {
+            "MAE": 1.0174,
+            "RMSE": 1.2958,
+            "R2": 0.0416
+          },
+          "knn_regressor": {
+            "MAE": 1.0379,
+            "RMSE": 1.3316,
+            "R2": -0.012
+          }
+        },
+        "ensemble_test": {
+          "MAE": 1.0174,
+          "RMSE": 1.2986,
+          "R2": 0.0374
+        }
+      },
+      "FTAG": {
+        "best_k": 15,
+        "weights_validation_rmse": {
+          "(1, 1)": 1.1856,
+          "(2, 1)": 1.1831,
+          "(1, 2)": 1.1902,
+          "(3, 1)": 1.1826,
+          "(1, 3)": 1.1932
+        },
+        "best_weights": [
+          3,
+          1
+        ],
+        "base_test": {
+          "linear_regression": {
+            "MAE": 0.9685,
+            "RMSE": 1.2458,
+            "R2": 0.0713
+          },
+          "knn_regressor": {
+            "MAE": 0.9971,
+            "RMSE": 1.2722,
+            "R2": 0.0315
+          }
+        },
+        "original_test": {
+          "linear_regression": {
+            "MAE": 0.9685,
+            "RMSE": 1.2458,
+            "R2": 0.0713
+          },
+          "knn_regressor": {
+            "MAE": 0.9971,
+            "RMSE": 1.2722,
+            "R2": 0.0315
+          }
+        },
+        "ensemble_test": {
+          "MAE": 0.9693,
+          "RMSE": 1.2459,
+          "R2": 0.0711
+        }
+      }
+    },
+    "match_result_accuracy_test": {
+      "ensemble": 0.5144,
+      "linear_regression": 0.5216,
+      "original_linear": 0.5216,
+      "original_knn": 0.4748
+    }
+  },
+  "part_b": {
+    "method": "VotingClassifier, soft voting(Logistic Regression C=0.01, KNN k=1)",
+    "weights_tried": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "weights_validation_accuracy": {
+      "(1, 1)": 0.7161,
+      "(2, 1)": 0.6986,
+      "(1, 2)": 0.7161,
+      "(3, 1)": 0.6746,
+      "(1, 3)": 0.7161
+    },
+    "best_weights": [
+      1,
+      1
+    ],
+    "base_test": {
+      "logistic_regression": {
+        "accuracy": 0.5821,
+        "per_class": {
+          "Corner Kick": {
+            "precision": 0.6107,
+            "recall": 0.6061,
+            "f1-score": 0.6084,
+            "support": 132.0
+          },
+          "Free Kick": {
+            "precision": 0.5524,
+            "recall": 0.5179,
+            "f1-score": 0.5346,
+            "support": 112.0
+          },
+          "Penalty Kick": {
+            "precision": 0.6493,
+            "recall": 0.6259,
+            "f1-score": 0.6374,
+            "support": 139.0
+          },
+          "Red Card": {
+            "precision": 0.5385,
+            "recall": 0.578,
+            "f1-score": 0.5575,
+            "support": 109.0
+          },
+          "Yellow Card": {
+            "precision": 0.55,
+            "recall": 0.5704,
+            "f1-score": 0.56,
+            "support": 135.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            80,
+            14,
+            23,
+            3,
+            12
+          ],
+          [
+            15,
+            58,
+            18,
+            8,
+            13
+          ],
+          [
+            22,
+            19,
+            87,
+            6,
+            5
+          ],
+          [
+            4,
+            6,
+            3,
+            63,
+            33
+          ],
+          [
+            10,
+            8,
+            3,
+            37,
+            77
+          ]
+        ]
+      },
+      "knn": {
+        "accuracy": 0.7241,
+        "per_class": {
+          "Corner Kick": {
+            "precision": 0.8462,
+            "recall": 0.75,
+            "f1-score": 0.7952,
+            "support": 132.0
+          },
+          "Free Kick": {
+            "precision": 0.6017,
+            "recall": 0.6339,
+            "f1-score": 0.6174,
+            "support": 112.0
+          },
+          "Penalty Kick": {
+            "precision": 0.6647,
+            "recall": 0.7986,
+            "f1-score": 0.7255,
+            "support": 139.0
+          },
+          "Red Card": {
+            "precision": 0.7273,
+            "recall": 0.7339,
+            "f1-score": 0.7306,
+            "support": 109.0
+          },
+          "Yellow Card": {
+            "precision": 0.8087,
+            "recall": 0.6889,
+            "f1-score": 0.744,
+            "support": 135.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            99,
+            11,
+            17,
+            4,
+            1
+          ],
+          [
+            12,
+            71,
+            21,
+            2,
+            6
+          ],
+          [
+            4,
+            20,
+            111,
+            2,
+            2
+          ],
+          [
+            1,
+            6,
+            9,
+            80,
+            13
+          ],
+          [
+            1,
+            10,
+            9,
+            22,
+            93
+          ]
+        ]
+      }
+    },
+    "original_test_accuracy": {
+      "logistic_regression": 0.5821,
+      "knn": 0.7241
+    },
+    "ensemble_test": {
+      "accuracy": 0.7241,
+      "per_class": {
+        "Corner Kick": {
+          "precision": 0.8462,
+          "recall": 0.75,
+          "f1-score": 0.7952,
+          "support": 132.0
+        },
+        "Free Kick": {
+          "precision": 0.6017,
+          "recall": 0.6339,
+          "f1-score": 0.6174,
+          "support": 112.0
+        },
+        "Penalty Kick": {
+          "precision": 0.6647,
+          "recall": 0.7986,
+          "f1-score": 0.7255,
+          "support": 139.0
+        },
+        "Red Card": {
+          "precision": 0.7273,
+          "recall": 0.7339,
+          "f1-score": 0.7306,
+          "support": 109.0
+        },
+        "Yellow Card": {
+          "precision": 0.8087,
+          "recall": 0.6889,
+          "f1-score": 0.744,
+          "support": 135.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          99,
+          11,
+          17,
+          4,
+          1
+        ],
+        [
+          12,
+          71,
+          21,
+          2,
+          6
+        ],
+        [
+          4,
+          20,
+          111,
+          2,
+          2
+        ],
+        [
+          1,
+          6,
+          9,
+          80,
+          13
+        ],
+        [
+          1,
+          10,
+          9,
+          22,
+          93
+        ]
+      ]
+    }
+  },
+  "part_c": {
+    "method": "VotingClassifier, soft voting(Logistic Regression C=1.0, Linear SVM C=0.1 calibrated with CalibratedClassifierCV(cv=3) \u2014 LinearSVC has no predict_proba, so its decision scores are calibrated on training folds only)",
+    "weights_tried": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "weights_validation_accuracy": {
+      "(1, 1)": 0.982,
+      "(2, 1)": 0.982,
+      "(1, 2)": 0.982,
+      "(3, 1)": 0.982,
+      "(1, 3)": 0.982
+    },
+    "best_weights": [
+      1,
+      1
+    ],
+    "base_test": {
+      "logistic_regression": {
+        "accuracy": 0.985,
+        "per_class": {
+          "business": {
+            "precision": 0.9737,
+            "recall": 0.961,
+            "f1-score": 0.9673,
+            "support": 77.0
+          },
+          "entertainment": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 58.0
+          },
+          "politics": {
+            "precision": 0.9836,
+            "recall": 0.9677,
+            "f1-score": 0.9756,
+            "support": 62.0
+          },
+          "sport": {
+            "precision": 0.9872,
+            "recall": 1.0,
+            "f1-score": 0.9935,
+            "support": 77.0
+          },
+          "tech": {
+            "precision": 0.9836,
+            "recall": 1.0,
+            "f1-score": 0.9917,
+            "support": 60.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            74,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            77,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      },
+      "linear_svm": {
+        "accuracy": 0.982,
+        "per_class": {
+          "business": {
+            "precision": 0.9733,
+            "recall": 0.9481,
+            "f1-score": 0.9605,
+            "support": 77.0
+          },
+          "entertainment": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 58.0
+          },
+          "politics": {
+            "precision": 0.9677,
+            "recall": 0.9677,
+            "f1-score": 0.9677,
+            "support": 62.0
+          },
+          "sport": {
+            "precision": 0.9872,
+            "recall": 1.0,
+            "f1-score": 0.9935,
+            "support": 77.0
+          },
+          "tech": {
+            "precision": 0.9836,
+            "recall": 1.0,
+            "f1-score": 0.9917,
+            "support": 60.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            73,
+            0,
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            77,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    "calibrated_svm_test_accuracy": 0.976,
+    "calibrated_svm_note": "The ensemble member is the calibrated SVM, not the raw SVM. Calibration (CalibratedClassifierCV, cv=3 on training folds only) changes the SVM's test accuracy slightly vs the raw LinearSVC reported as the base model above; the ensemble is compared against the raw base models, and the calibrated accuracy is reported here so the difference is not hidden.",
+    "original_test_accuracy": {
+      "logistic_regression": 0.985,
+      "linear_svm": 0.982
+    },
+    "ensemble_test": {
+      "accuracy": 0.979,
+      "per_class": {
+        "business": {
+          "precision": 0.973,
+          "recall": 0.9351,
+          "f1-score": 0.9536,
+          "support": 77.0
+        },
+        "entertainment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 58.0
+        },
+        "politics": {
+          "precision": 0.9677,
+          "recall": 0.9677,
+          "f1-score": 0.9677,
+          "support": 62.0
+        },
+        "sport": {
+          "precision": 0.9872,
+          "recall": 1.0,
+          "f1-score": 0.9935,
+          "support": 77.0
+        },
+        "tech": {
+          "precision": 0.9677,
+          "recall": 1.0,
+          "f1-score": 0.9836,
+          "support": 60.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          72,
+          0,
+          2,
+          1,
+          2
+        ],
+        [
+          0,
+          58,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          77,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          60
+        ]
+      ]
+    }
+  },
+  "verdicts": {
+    "part_a": "Measured outcome: essentially a TIE, not an improvement. The ensemble's test MAE (1.4501) is a fraction worse than Linear Regression (1.4487) and better than KNN (1.4723); its RMSE (1.7999) and R2 (-0.0204) are a fraction better than Linear Regression (1.8025, -0.0234). Its inferred match-result accuracy (51.44%) is also slightly below Linear Regression (52.16%). Averaging removed a little of KNN's variance but also diluted Linear Regression's signal \u2014 a compromise, not a win. The reason: both models are driven by the same 12 weak form features and therefore make largely the SAME mistakes, and averaging cannot fix mistakes both models share.",
+    "part_b": "Measured outcome: NO improvement \u2014 the ensemble is EXACTLY KNN. Ensemble accuracy 0.7241 equals KNN (0.7241), with identical per-class metrics and an identical confusion matrix; Logistic Regression alone is 0.5821. The reason is in the probabilities: KNN with k=1 returns probabilities of 0 or 1, so in the soft-vote average its chosen class always gets +0.5 while Logistic Regression can add at most ~0.35 to any other class \u2014 KNN's vote can never be overturned, whatever the weights tried on validation (all weight pairs gave the same validation accuracy, 0.7161, except those favouring LogReg). The ensemble is therefore a KNN clone, not a combination. A real gain would need a KNN with k>1 (so its probabilities are not 0/1) or a much smaller KNN weight \u2014 both are lessons for the discussion, not a flaw in the voting idea itself.",
+    "part_c": "Measured outcome: the ensemble made things SLIGHTLY WORSE. Ensemble accuracy 0.979 (327/334) is below both raw base models \u2014 Logistic Regression 0.985 (329/334) and raw SVM 0.982 (328/334) \u2014 by one or two articles. Two reasons. First, the ensemble member is the CALIBRATED SVM (test 0.976, 326/334), not the raw SVM: calibration cost two articles, and the ensemble inherits that cost. Second, both base models are already at 98%+ on the same 5,000 TF-IDF features and make almost the SAME mistakes (business vs politics), so averaging adds no new information \u2014 it can only re-decide the few borderline articles, and here it re-decided two of them the wrong way (business recall fell from 0.961 to 0.935). On validation every weight pair scored the same 0.982, so no weight choice could have fixed this."
+  }
+}

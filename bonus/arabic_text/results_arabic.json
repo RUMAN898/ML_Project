@@ -1,0 +1,277 @@
+{
+  "dataset": "KALIMAT (El-Haj & Koulali 2013), https://github.com/ArabicNLP-UK/KALIMAT",
+  "n_total_raw": 18256,
+  "n_total_after_label_merge_and_cleaning": 18256,
+  "n_dropped_empty_after_cleaning": 0,
+  "raw_category_counts": {
+    "sports": 3998,
+    "religion": 3179,
+    "economy": 3026,
+    "local": 2977,
+    "culture": 2266,
+    "international": 1499,
+    "religionco": 296,
+    "localco": 260,
+    "economyco": 239,
+    "cultureco": 229,
+    "internationalco": 190,
+    "sportsco": 97
+  },
+  "class_counts_merged": {
+    "sports": 4095,
+    "religion": 3475,
+    "economy": 3265,
+    "local": 3237,
+    "culture": 2495,
+    "international": 1689
+  },
+  "labels": [
+    "sports",
+    "religion",
+    "economy",
+    "local",
+    "culture",
+    "international"
+  ],
+  "split_sizes": {
+    "train": 12779,
+    "validation": 2738,
+    "test": 2739
+  },
+  "random_state": 42,
+  "preprocessing": {
+    "normalisation": "alef variants -> ا, ya ى -> ي, teh marbuta ة -> ه; diacritics and tatweel removed; Arabic-Indic digits removed with all numbers; punctuation and non-Arabic characters removed",
+    "lowercasing": "not applicable — Arabic has no case",
+    "stopwords_source": "custom documented list in preprocessing_ar.py",
+    "tokenisation": "whitespace split after cleaning"
+  },
+  "tfidf": {
+    "max_features": 5000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "vocabulary_size": 5000,
+    "vectorizer": "sklearn-only TfidfVectorizer (no custom preprocessor in the pickle); input must be pre-cleaned with clean_arabic_text — see predict_arabic.py and FIX_NOTE.md"
+  },
+  "validation_tuning": {
+    "logistic_regression": {
+      "0.1": 0.9109,
+      "1.0": 0.9321,
+      "10.0": 0.9299
+    },
+    "linear_svm": {
+      "0.1": 0.9324,
+      "1.0": 0.931,
+      "10.0": 0.9196
+    }
+  },
+  "test": {
+    "logistic_regression": {
+      "best_C": 1.0,
+      "accuracy": 0.9299,
+      "per_class": {
+        "sports": {
+          "precision": 0.9918,
+          "recall": 0.987,
+          "f1-score": 0.9894,
+          "support": 615
+        },
+        "religion": {
+          "precision": 0.9631,
+          "recall": 1.0,
+          "f1-score": 0.9812,
+          "support": 522
+        },
+        "economy": {
+          "precision": 0.9006,
+          "recall": 0.8878,
+          "f1-score": 0.8941,
+          "support": 490
+        },
+        "local": {
+          "precision": 0.8474,
+          "recall": 0.8701,
+          "f1-score": 0.8586,
+          "support": 485
+        },
+        "culture": {
+          "precision": 0.9284,
+          "recall": 0.8663,
+          "f1-score": 0.8963,
+          "support": 374
+        },
+        "international": {
+          "precision": 0.9294,
+          "recall": 0.9368,
+          "f1-score": 0.9331,
+          "support": 253
+        }
+      },
+      "confusion_matrix": [
+        [
+          607,
+          0,
+          1,
+          5,
+          1,
+          1
+        ],
+        [
+          0,
+          522,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          435,
+          44,
+          4,
+          6
+        ],
+        [
+          3,
+          7,
+          40,
+          422,
+          13,
+          0
+        ],
+        [
+          0,
+          12,
+          5,
+          22,
+          324,
+          11
+        ],
+        [
+          2,
+          0,
+          2,
+          5,
+          7,
+          237
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "sports",
+        "religion",
+        "economy",
+        "local",
+        "culture",
+        "international"
+      ]
+    },
+    "linear_svm": {
+      "best_C": 0.1,
+      "accuracy": 0.9277,
+      "per_class": {
+        "sports": {
+          "precision": 0.9918,
+          "recall": 0.9886,
+          "f1-score": 0.9902,
+          "support": 615
+        },
+        "religion": {
+          "precision": 0.9558,
+          "recall": 0.9943,
+          "f1-score": 0.9746,
+          "support": 522
+        },
+        "economy": {
+          "precision": 0.8907,
+          "recall": 0.8816,
+          "f1-score": 0.8862,
+          "support": 490
+        },
+        "local": {
+          "precision": 0.8516,
+          "recall": 0.8639,
+          "f1-score": 0.8577,
+          "support": 485
+        },
+        "culture": {
+          "precision": 0.9337,
+          "recall": 0.8663,
+          "f1-score": 0.8988,
+          "support": 374
+        },
+        "international": {
+          "precision": 0.9228,
+          "recall": 0.9447,
+          "f1-score": 0.9336,
+          "support": 253
+        }
+      },
+      "confusion_matrix": [
+        [
+          608,
+          0,
+          1,
+          5,
+          0,
+          1
+        ],
+        [
+          0,
+          519,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          432,
+          47,
+          3,
+          7
+        ],
+        [
+          2,
+          9,
+          42,
+          419,
+          13,
+          0
+        ],
+        [
+          1,
+          14,
+          7,
+          16,
+          324,
+          12
+        ],
+        [
+          2,
+          0,
+          3,
+          3,
+          6,
+          239
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "sports",
+        "religion",
+        "economy",
+        "local",
+        "culture",
+        "international"
+      ]
+    }
+  },
+  "fix": {
+    "date": "2026-11-26",
+    "problem": "Saved Pipelines referenced preprocessing_ar.clean_arabic_text, so loading them outside bonus/arabic_text/ raised ModuleNotFoundError: No module named 'preprocessing_ar'.",
+    "fix": "Retrained with a sklearn-only TfidfVectorizer (no custom preprocessor in the pickle); the Pipeline now takes pre-cleaned text. See FIX_NOTE.md and predict_arabic.py.",
+    "metrics_unchanged": true
+  }
+}

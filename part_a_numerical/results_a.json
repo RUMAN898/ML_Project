@@ -1,0 +1,339 @@
+{
+  "total_goals": {
+    "best_k": 21,
+    "knn_validation": {
+      "1": {
+        "MAE": 1.7194,
+        "RMSE": 2.2296,
+        "R2": -0.7696
+      },
+      "3": {
+        "MAE": 1.4736,
+        "RMSE": 1.8285,
+        "R2": -0.1901
+      },
+      "5": {
+        "MAE": 1.4561,
+        "RMSE": 1.7929,
+        "R2": -0.1442
+      },
+      "7": {
+        "MAE": 1.4301,
+        "RMSE": 1.7755,
+        "R2": -0.1222
+      },
+      "9": {
+        "MAE": 1.4149,
+        "RMSE": 1.7567,
+        "R2": -0.0986
+      },
+      "11": {
+        "MAE": 1.394,
+        "RMSE": 1.7442,
+        "R2": -0.083
+      },
+      "15": {
+        "MAE": 1.3904,
+        "RMSE": 1.7304,
+        "R2": -0.0659
+      },
+      "21": {
+        "MAE": 1.381,
+        "RMSE": 1.7178,
+        "R2": -0.0505
+      }
+    },
+    "linear_coefficients": {
+      "home_gf5": 0.0537,
+      "home_ga5": -0.0339,
+      "away_gf5": 0.0243,
+      "away_ga5": -0.038,
+      "home_shots5": -0.092,
+      "away_shots5": 0.096,
+      "home_sot5": 0.1347,
+      "away_sot5": 0.066,
+      "home_corners5": 0.138,
+      "away_corners5": -0.0048,
+      "home_pts5": -0.0375,
+      "away_pts5": -0.1392
+    },
+    "linear_intercept": 2.881,
+    "linear": {
+      "train": {
+        "MAE": 1.2898,
+        "RMSE": 1.614,
+        "R2": 0.0223
+      },
+      "validation": {
+        "MAE": 1.3533,
+        "RMSE": 1.7112,
+        "R2": -0.0424
+      },
+      "test": {
+        "MAE": 1.4487,
+        "RMSE": 1.8025,
+        "R2": -0.0234
+      }
+    },
+    "knn": {
+      "train": {
+        "MAE": 1.2655,
+        "RMSE": 1.583,
+        "R2": 0.0595
+      },
+      "validation": {
+        "MAE": 1.381,
+        "RMSE": 1.7178,
+        "R2": -0.0505
+      },
+      "test": {
+        "MAE": 1.4723,
+        "RMSE": 1.8176,
+        "R2": -0.0406
+      }
+    }
+  },
+  "FTHG": {
+    "best_k": 21,
+    "knn_validation": {
+      "1": {
+        "MAE": 1.2842,
+        "RMSE": 1.6502,
+        "R2": -0.5879
+      },
+      "3": {
+        "MAE": 1.1307,
+        "RMSE": 1.4432,
+        "R2": -0.2146
+      },
+      "5": {
+        "MAE": 1.1108,
+        "RMSE": 1.3716,
+        "R2": -0.097
+      },
+      "7": {
+        "MAE": 1.11,
+        "RMSE": 1.3634,
+        "R2": -0.084
+      },
+      "9": {
+        "MAE": 1.1059,
+        "RMSE": 1.3572,
+        "R2": -0.0742
+      },
+      "11": {
+        "MAE": 1.0873,
+        "RMSE": 1.3424,
+        "R2": -0.0509
+      },
+      "15": {
+        "MAE": 1.0861,
+        "RMSE": 1.3287,
+        "R2": -0.0295
+      },
+      "21": {
+        "MAE": 1.0745,
+        "RMSE": 1.3157,
+        "R2": -0.0094
+      }
+    },
+    "linear_coefficients": {
+      "home_gf5": 0.1393,
+      "home_ga5": -0.0465,
+      "away_gf5": -0.1575,
+      "away_ga5": 0.0833,
+      "home_shots5": 0.0452,
+      "away_shots5": -0.0161,
+      "home_sot5": 0.0415,
+      "away_sot5": 0.0371,
+      "home_corners5": 0.1435,
+      "away_corners5": -0.0642,
+      "home_pts5": 0.0756,
+      "away_pts5": 0.0223
+    },
+    "linear_intercept": 1.558,
+    "linear": {
+      "train": {
+        "MAE": 0.9913,
+        "RMSE": 1.2434,
+        "R2": 0.1017
+      },
+      "validation": {
+        "MAE": 1.0545,
+        "RMSE": 1.2936,
+        "R2": 0.0241
+      },
+      "test": {
+        "MAE": 1.0174,
+        "RMSE": 1.2958,
+        "R2": 0.0416
+      }
+    },
+    "knn": {
+      "train": {
+        "MAE": 0.9779,
+        "RMSE": 1.2249,
+        "R2": 0.1283
+      },
+      "validation": {
+        "MAE": 1.0745,
+        "RMSE": 1.3157,
+        "R2": -0.0094
+      },
+      "test": {
+        "MAE": 1.0379,
+        "RMSE": 1.3316,
+        "R2": -0.012
+      }
+    }
+  },
+  "FTAG": {
+    "best_k": 15,
+    "knn_validation": {
+      "1": {
+        "MAE": 1.2914,
+        "RMSE": 1.7269,
+        "R2": -0.9591
+      },
+      "3": {
+        "MAE": 1.0624,
+        "RMSE": 1.3536,
+        "R2": -0.2037
+      },
+      "5": {
+        "MAE": 0.9856,
+        "RMSE": 1.267,
+        "R2": -0.0546
+      },
+      "7": {
+        "MAE": 0.9728,
+        "RMSE": 1.2308,
+        "R2": 0.0048
+      },
+      "9": {
+        "MAE": 0.9572,
+        "RMSE": 1.2156,
+        "R2": 0.0291
+      },
+      "11": {
+        "MAE": 0.9549,
+        "RMSE": 1.2117,
+        "R2": 0.0355
+      },
+      "15": {
+        "MAE": 0.9508,
+        "RMSE": 1.2054,
+        "R2": 0.0454
+      },
+      "21": {
+        "MAE": 0.9436,
+        "RMSE": 1.2068,
+        "R2": 0.0433
+      }
+    },
+    "linear_coefficients": {
+      "home_gf5": -0.0856,
+      "home_ga5": 0.0126,
+      "away_gf5": 0.1819,
+      "away_ga5": -0.1213,
+      "home_shots5": -0.1373,
+      "away_shots5": 0.1121,
+      "home_sot5": 0.0932,
+      "away_sot5": 0.0289,
+      "home_corners5": -0.0055,
+      "away_corners5": 0.0594,
+      "home_pts5": -0.113,
+      "away_pts5": -0.1616
+    },
+    "linear_intercept": 1.323,
+    "linear": {
+      "train": {
+        "MAE": 0.896,
+        "RMSE": 1.1329,
+        "R2": 0.0819
+      },
+      "validation": {
+        "MAE": 0.9276,
+        "RMSE": 1.1842,
+        "R2": 0.0787
+      },
+      "test": {
+        "MAE": 0.9685,
+        "RMSE": 1.2458,
+        "R2": 0.0713
+      }
+    },
+    "knn": {
+      "train": {
+        "MAE": 0.8589,
+        "RMSE": 1.1013,
+        "R2": 0.1324
+      },
+      "validation": {
+        "MAE": 0.9508,
+        "RMSE": 1.2054,
+        "R2": 0.0454
+      },
+      "test": {
+        "MAE": 0.9971,
+        "RMSE": 1.2722,
+        "R2": 0.0315
+      }
+    }
+  },
+  "match_result_accuracy_test": {
+    "linear": 0.5216,
+    "knn": 0.4748,
+    "always_home_win_baseline": 0.4388
+  },
+  "dataset": {
+    "source": "Provided by the student: 5 Premier League season files (football-data.co.uk format, division E0). No data downloaded.",
+    "files": [
+      "EPL_2021_2022.csv",
+      "EPL_2022_2023.csv",
+      "EPL_2023_2024.csv",
+      "EPL_2024_2025.csv",
+      "EPL_2025_2026.csv"
+    ],
+    "seasons": [
+      "EPL_2021_2022",
+      "EPL_2022_2023",
+      "EPL_2023_2024",
+      "EPL_2024_2025",
+      "EPL_2025_2026"
+    ],
+    "raw_rows": 1900,
+    "rows_after_form_features": 1850,
+    "dropped_first_match_rows": 50,
+    "targets": [
+      "total_goals",
+      "FTHG",
+      "FTAG"
+    ],
+    "primary_target": "total_goals",
+    "target_mean": 2.927,
+    "features": [
+      "home_gf5",
+      "home_ga5",
+      "away_gf5",
+      "away_ga5",
+      "home_shots5",
+      "away_shots5",
+      "home_sot5",
+      "away_sot5",
+      "home_corners5",
+      "away_corners5",
+      "home_pts5",
+      "away_pts5"
+    ],
+    "n_features": 12,
+    "leakage_note": "In-match columns HS/AS/HST/AST/HF/AF/HC/AC/HY/AY/HR/AR and result columns FTHG/FTAG/FTR/HTHG/HTAG/HTR were NOT used as features; features are last-5 averages from earlier matches only, reset each season.",
+    "dropped_columns_note": "Betting-odds columns, Referee, Div, Time dropped."
+  },
+  "split": {
+    "train": 1294,
+    "validation": 278,
+    "test": 278,
+    "random_state": 42
+  }
+}

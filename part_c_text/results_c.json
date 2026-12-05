@@ -1,0 +1,199 @@
+{
+  "dataset": "BBC News (http://mlg.ucd.ie/datasets/bbc.html)",
+  "n_total": 2225,
+  "class_counts": {
+    "sport": 511,
+    "business": 510,
+    "politics": 417,
+    "tech": 401,
+    "entertainment": 386
+  },
+  "split_sizes": {
+    "train": 1557,
+    "validation": 334,
+    "test": 334
+  },
+  "random_state": 42,
+  "tfidf": {
+    "max_features": 5000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "vocabulary_size": 5000
+  },
+  "validation_tuning": {
+    "logistic_regression": {
+      "0.1": 0.9461,
+      "1.0": 0.979,
+      "10.0": 0.976
+    },
+    "linear_svm": {
+      "0.1": 0.976,
+      "1.0": 0.9731,
+      "10.0": 0.9731
+    }
+  },
+  "test": {
+    "logistic_regression": {
+      "best_C": 1.0,
+      "accuracy": 0.985,
+      "per_class": {
+        "business": {
+          "precision": 0.9737,
+          "recall": 0.961,
+          "f1-score": 0.9673,
+          "support": 77
+        },
+        "entertainment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 58
+        },
+        "politics": {
+          "precision": 0.9836,
+          "recall": 0.9677,
+          "f1-score": 0.9756,
+          "support": 62
+        },
+        "sport": {
+          "precision": 0.9872,
+          "recall": 1.0,
+          "f1-score": 0.9935,
+          "support": 77
+        },
+        "tech": {
+          "precision": 0.9836,
+          "recall": 1.0,
+          "f1-score": 0.9917,
+          "support": 60
+        }
+      },
+      "confusion_matrix": [
+        [
+          74,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          58,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          77,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          60
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "business",
+        "entertainment",
+        "politics",
+        "sport",
+        "tech"
+      ]
+    },
+    "linear_svm": {
+      "best_C": 0.1,
+      "accuracy": 0.982,
+      "per_class": {
+        "business": {
+          "precision": 0.9733,
+          "recall": 0.9481,
+          "f1-score": 0.9605,
+          "support": 77
+        },
+        "entertainment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 58
+        },
+        "politics": {
+          "precision": 0.9677,
+          "recall": 0.9677,
+          "f1-score": 0.9677,
+          "support": 62
+        },
+        "sport": {
+          "precision": 0.9872,
+          "recall": 1.0,
+          "f1-score": 0.9935,
+          "support": 77
+        },
+        "tech": {
+          "precision": 0.9836,
+          "recall": 1.0,
+          "f1-score": 0.9917,
+          "support": 60
+        }
+      },
+      "confusion_matrix": [
+        [
+          73,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          58,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          77,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          60
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "business",
+        "entertainment",
+        "politics",
+        "sport",
+        "tech"
+      ]
+    }
+  }
+}

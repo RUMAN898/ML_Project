@@ -1,0 +1,93 @@
+/usr/local/lib/python3.12/dist-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+Classes (5): ['Corner_Kick', 'Free_Kick', 'Penalty_kick', 'Red_Card', 'Yellow_Card']
+  Corner_Kick    879 images
+  Free_Kick      748 images
+  Penalty_kick   926 images
+  Red_Card       724 images
+  Yellow_Card    903 images
+Total: 4180 images, skipped 3 corrupt files
+Original sizes: width 50-6658 px (median 858), height 50-3780 px (median 640)
+Loaded cached features from features_cache.npz (4180 x 1860)
+
+Split (stratified, random_state=42): train 2926 / val 627 / test 627
+  train counts: {2: 648, 1: 524, 0: 615, 3: 506, 4: 633}
+  val   counts: {0: 132, 2: 139, 1: 112, 3: 109, 4: 135}
+  test  counts: {0: 132, 4: 135, 3: 109, 2: 139, 1: 112}
+
+--- Logistic Regression: tuning C on validation ---
+  C=0.01   val accuracy = 0.5455
+  C=0.1    val accuracy = 0.5439
+  C=1      val accuracy = 0.5439
+  C=10     val accuracy = 0.5439
+  -> best C = 0.01 (val accuracy 0.5455)
+
+--- KNN Classifier: tuning k on validation ---
+  k=1    val accuracy = 0.7161
+  k=3    val accuracy = 0.6523
+  k=5    val accuracy = 0.5869
+  k=7    val accuracy = 0.5662
+  k=11   val accuracy = 0.5343
+  k=15   val accuracy = 0.5295
+  k=21   val accuracy = 0.4944
+  -> best k = 1 (val accuracy 0.7161)
+
+--- K-Means (k=5, unsupervised): fit on train features ---
+  cluster -> label mapping (from TRAIN labels only):
+    cluster 0: Corner Kick (467 train images)
+    cluster 1: Red Card (334 train images)
+    cluster 2: Penalty Kick (522 train images)
+    cluster 3: Free Kick (868 train images)
+    cluster 4: Yellow Card (735 train images)
+  Silhouette score (test): 0.0328
+
+--- TEST SET (evaluated once, at the end) ---
+
+logistic_regression: test accuracy = 0.5821
+              precision    recall  f1-score   support
+
+ Corner Kick       0.61      0.61      0.61       132
+   Free Kick       0.55      0.52      0.53       112
+Penalty Kick       0.65      0.63      0.64       139
+    Red Card       0.54      0.58      0.56       109
+ Yellow Card       0.55      0.57      0.56       135
+
+    accuracy                           0.58       627
+   macro avg       0.58      0.58      0.58       627
+weighted avg       0.58      0.58      0.58       627
+
+  saved /home/hatch/workspace/ml_project/part_b_images/figures/confusion_logistic_regression.png
+
+knn: test accuracy = 0.7241
+              precision    recall  f1-score   support
+
+ Corner Kick       0.85      0.75      0.80       132
+   Free Kick       0.60      0.63      0.62       112
+Penalty Kick       0.66      0.80      0.73       139
+    Red Card       0.73      0.73      0.73       109
+ Yellow Card       0.81      0.69      0.74       135
+
+    accuracy                           0.72       627
+   macro avg       0.73      0.72      0.72       627
+weighted avg       0.73      0.72      0.73       627
+
+  saved /home/hatch/workspace/ml_project/part_b_images/figures/confusion_knn.png
+
+kmeans: test accuracy = 0.3796
+              precision    recall  f1-score   support
+
+ Corner Kick       0.28      0.19      0.23       132
+   Free Kick       0.33      0.57      0.42       112
+Penalty Kick       0.51      0.43      0.47       139
+    Red Card       0.39      0.27      0.32       109
+ Yellow Card       0.39      0.44      0.42       135
+
+    accuracy                           0.38       627
+   macro avg       0.38      0.38      0.37       627
+weighted avg       0.38      0.38      0.37       627
+
+  saved /home/hatch/workspace/ml_project/part_b_images/figures/confusion_kmeans.png
+
+Saved models to /home/hatch/workspace/ml_project/models/part_b_{logreg,knn,kmeans}.pkl
+Saved results to /home/hatch/workspace/ml_project/part_b_images/results_b.json
+Total time: 145.0s
