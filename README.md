@@ -307,17 +307,16 @@ Screenshots were taken under Xvfb (`xvfb-run -a venv/bin/python gui/screenshot.p
 
 ## 5. Contribution table
 
-> **To be filled in by the team before submission** — replace the placeholder names/IDs below with the real team members (6–7 students) and what each person actually did. Every member must commit their own work to the GitHub repository throughout the project (a repository uploaded in one commit the night before the discussion loses marks, §6.1), and every member must be able to explain *any* part of the project in the discussion (§7).
+> Every member must commit their own work to the GitHub repository throughout the project (a repository uploaded in one commit the night before the discussion loses marks, §6.1), and every member must be able to explain *any* part of the project in the discussion (§7). Student IDs and the exact spelling of each name are to be confirmed by the team before submission.
 
 | # | Name | Student ID | Contribution |
 |---|---|---|---|
-| 1 | *(Team leader — fill in)* | | Part A: data + regression models; repository + submission form |
-| 2 | *(fill in)* | | Part A: EDA, feature engineering, report §1 |
-| 3 | *(fill in)* | | Part B: image dataset + HOG features + classifiers |
-| 4 | *(fill in)* | | Part B: K-Means + evaluation, report §2 |
-| 5 | *(fill in)* | | Part C: text cleaning + TF-IDF + both models |
-| 6 | *(fill in)* | | Part C: evaluation + report §3 |
-| 7 | *(fill in)* | | GUI (Tkinter) + report §4 + final packaging |
+| 1 | Mohamed Emad | | Team leader. Part A (numerical): dataset and EDA, last-5-match form features, Linear Regression and KNN regression, evaluation, report §1; repository and submission form |
+| 2 | Seif Allah Ehab | | Part B (images): dataset, HOG + colour-histogram features, KNN, Logistic Regression and K-Means, evaluation, report §2 |
+| 3 | Khaled Ashraf El-Sayed Bakheet | | GUI: Tkinter desktop app (three tabs), saved-model loading, screenshots, report §4 |
+| 4 | Karim | | Bonus, jointly with Ziad Emad: voting ensembles and the from-scratch NumPy models, report §7 |
+| 5 | Ziad Emad | | Bonus, jointly with Karim: Arabic (KALIMAT) text classification and its preprocessing, report §7.2 |
+| 6 | Mohamed Ashraf | | Part C (text): cleaning, TF-IDF, Logistic Regression and Linear SVM, evaluation, report §3 |
 
 ## 6. Overall conclusions
 
