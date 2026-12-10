@@ -357,6 +357,7 @@ class Predictor:
             test = self.results_ensemble["part_a"]["targets"][
                 "total_goals"]["ensemble_test"]
         else:
+            # results_a.json nests each target under "targets"
             test = self.results_a["targets"]["total_goals"][model]["test"]
         return {
             "home": home, "away": away, "model": model,
